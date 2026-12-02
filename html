@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS TBKR Fase F | UPT SMKN 2 Pangkep</title>
+    <style>
+:root {
+    --blue-primary: #1d63dc;
+    --blue-dark: #0f3d91;
+    --blue-bright: #2b7fff;
+    --blue-soft: #eef5ff;
+    --blue-border: #dbeafe;
+    --cyan-accent: #0ea5e9;
+    --cyan-soft: #e0f2fe;
+    --indigo-soft: #e8eeff;
+    --bg-outer: #dbeafe;
+    --bg-main: #f8fafc;
+    --white: #ffffff;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --radius-xl: 22px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --shadow-card: 0 8px 24px rgba(29, 99, 220, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #cde1ff 0%, #e0ecff 50%, #bfdbfe 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 16px; }
+.mb-3 { margin-bottom: 16px; }
+.text-center { text-align: center; }
+.muted { color: var(--text-muted); font-size: 0.85rem; }
+
+/* ================= LOGIN SCREEN ================= */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: var(--white);
+    width: 100%;
+    max-width: 440px;
+    border-radius: var(--radius-xl);
+    padding: 32px 28px;
+    box-shadow: 0 20px 50px rgba(15, 61, 145, 0.14);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.pill-blue {
+    display: inline-block;
+    background: var(--blue-soft);
+    color: var(--blue-primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.login-logo {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+.login-header h1 {
+    font-size: 1.45rem;
+    color: var(--blue-dark);
+    font-weight: 800;
+}
+
+.login-header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.role-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
+}
+
+.role-btn {
+    border: none;
+    background: transparent;
+    padding: 10px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.role-btn.active {
+    background: var(--blue-primary);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(29, 99, 220, 0.25);
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    background: var(--white);
+    transition: border 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue-primary);
+}
+
+.btn-blue-full {
+    width: 100%;
+    background: linear-gradient(135deg, var(--blue-primary), var(--blue-bright));
+    color: var(--white);
+    border: none;
+    padding: 13px 18px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(29, 99, 220, 0.25);
+    transition: transform 0.15s;
+}
+
+.btn-blue-full:hover {
+    transform: translateY(-1px);
+}
+
+.guru-preview-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--blue-soft);
+    padding: 12px;
+    border-radius: var(--radius-md);
+}
+
+.guru-preview-card div {
+    display: flex;
+    flex-direction: column;
+}
+
+.guru-preview-card strong { color: var(--blue-dark); font-size: 0.92rem; }
+.guru-preview-card span { color: var(--text-muted); font-size: 0.78rem; }
+
+.avatar-md {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid var(--blue-primary);
+}
+
+.avatar-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* ================= 3-COLUMN APP SHELL ================= */
+.app-shell {
+    max-width: 1420px;
+    margin: 18px auto;
+    background: var(--white);
+    border-radius: 26px;
+    box-shadow: 0 24px 60px rgba(15, 61, 145, 0.12);
+    display: grid;
+    grid-template-columns: 230px 1fr 300px;
+    min-height: calc(100vh - 36px);
+    overflow: hidden;
+}
+
+/* LEFT SIDEBAR */
+.left-sidebar {
+    background: var(--white);
+    border-right: 1px solid #f1f5f9;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 20px;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.brand-area strong {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--blue-dark);
+}
+
+.brand-area span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.role-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.nav-item:hover {
+    background: var(--blue-soft);
+    color: var(--blue-primary);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, var(--blue-primary), var(--blue-bright));
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(29, 99, 220, 0.28);
+}
+
+.sidebar-footer {
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-logout-side {
+    width: 100%;
+    padding: 11px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-logout-side:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+/* CENTER WORKSPACE */
+.center-workspace {
+    background: var(--bg-main);
+    padding: 22px 26px;
+    overflow-y: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 440px;
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box i { color: var(--text-muted); }
+.search-box input {
+    border: none;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chip-info {
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--blue-primary);
+}
+
+.btn-topbar-logout {
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+/* HERO ROW (Blue Banner + Featured Card) */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.welcome-banner-blue {
+    background: linear-gradient(135deg, #1a56db 0%, #2563eb 55%, #3b82f6 100%);
+    color: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+}
+
+.welcome-banner-blue::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    right: -30px;
+    bottom: -40px;
+}
+
+.welcome-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+.welcome-banner-blue h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.welcome-banner-blue p {
+    font-size: 0.82rem;
+    opacity: 0.92;
+    line-height: 1.45;
+    margin-bottom: 14px;
+}
+
+.btn-white-pill {
+    background: var(--white);
+    color: var(--blue-primary);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.featured-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    border: 1px solid #eef2f6;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.featured-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.featured-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--blue-soft);
+    color: var(--blue-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+}
+
+.badge-soft-blue {
+    display: inline-block;
+    background: var(--blue-soft);
+    color: var(--blue-primary);
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+}
+
+.featured-meta h4 {
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.featured-meta small {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.featured-stats-row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.featured-stats-row i {
+    color: var(--blue-primary);
+}
+
+/* METRICS ROW (3 Pastel Blue Cards with Circular Progress Rings) */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.metric-card {
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bg-sky { background: #e8f1ff; }
+.bg-indigo-soft { background: #e6ecff; }
+.bg-cyan-soft { background: #dff4ff; }
+
+.metric-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    display: block;
+}
+
+.metric-num {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--blue-primary);
+    display: block;
+    margin: 2px 0;
+}
+
+.metric-info small {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.progress-ring {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: conic-gradient(var(--blue-primary) var(--pct), rgba(29, 99, 220, 0.15) 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.progress-ring::before {
+    content: "";
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--white);
+    position: absolute;
+}
+
+.progress-ring span {
+    position: relative;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--blue-dark);
+}
+
+.ring-cyan {
+    background: conic-gradient(var(--cyan-accent) var(--pct), rgba(14, 165, 233, 0.15) 0);
+}
+
+/* MY COURSES GRID (4 Elemen Cards) */
+.section-header-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.section-header-inline h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.pill-active {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--blue-primary);
+    background: var(--blue-soft);
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.course-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    border: 1px solid #eef2f6;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.course-card:hover {
+    transform: translateY(-3px);
+    border-color: #93c5fd;
+}
+
+.course-banner-illus {
+    height: 82px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    color: var(--blue-primary);
+}
+
+.course-banner-illus i {
+    font-size: 2.1rem;
+}
+
+.course-card h4 {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.course-card p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.course-progress-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.course-progress-fill {
+    height: 100%;
+    background: var(--blue-primary);
+    border-radius: 6px;
+}
+
+.course-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--blue-primary);
+}
+
+/* CONTENT CARDS (Subpages) */
+.content-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    border: 1px solid #eef2f6;
+    box-shadow: var(--shadow-card);
+}
+
+.card-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tp-item-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.tp-item-box h4 {
+    color: var(--blue-dark);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.tp-item-box ul {
+    padding-left: 18px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin-bottom: 12px;
+}
+
+.tp-btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-yt {
+    background: var(--blue-soft);
+    color: var(--blue-primary);
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-check-tp {
+    background: #e2e8f0;
+    color: var(--text-dark);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-check-tp.done {
+    background: #16a34a;
+    color: var(--white);
+}
+
+.q-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 15px;
+}
+
+.q-box p {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--blue-dark);
+    margin-bottom: 10px;
+}
+
+.opt-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    padding: 9px 12px;
+    border-radius: 9px;
+    margin-bottom: 6px;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.opt-row input { width: auto; }
+
+.k3-box {
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.84rem;
+}
+
+.k3-box label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.k3-box input { width: auto; }
+.preview-img { max-width: 240px; border-radius: 10px; margin-top: 8px; }
+
+/* RIGHT SIDEBAR */
+.right-sidebar {
+    background: var(--white);
+    border-left: 1px solid #f1f5f9;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Blue Profile Card (Sesuai Gambar Referensi) */
+.profile-card-blue {
+    background: linear-gradient(135deg, #1d63dc 0%, #2b7fff 100%);
+    color: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 18px;
+    box-shadow: 0 12px 26px rgba(29, 99, 220, 0.25);
+}
+
+.profile-top-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-avatar-wrap {
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.profile-avatar-wrap img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid var(--white);
+    background: var(--white);
+}
+
+.cam-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #0ea5e9;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    border: 1.5px solid var(--white);
+}
+
+.profile-text {
+    flex: 1;
+    overflow: hidden;
+}
+
+.profile-text strong {
+    display: block;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-text span {
+    font-size: 0.72rem;
+    opacity: 0.88;
+}
+
+.bell-icon { opacity: 0.9; font-size: 0.95rem; }
+
+.profile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12px;
+}
+
+.profile-links button {
+    background: transparent;
+    border: none;
+    color: var(--white);
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    opacity: 0.92;
+}
+
+.profile-links button:hover {
+    opacity: 1;
+    transform: translateX(3px);
+}
+
+/* Calendar & Upcoming Events */
+.widget-card {
+    background: var(--white);
+    border: 1px solid #f1f5f9;
+    border-radius: var(--radius-lg);
+    padding: 14px;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+}
+
+.cal-header button {
+    background: var(--blue-soft);
+    color: var(--blue-primary);
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cal-weekdays, .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.72rem;
+    gap: 4px;
+}
+
+.cal-weekdays {
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.cal-days span {
+    padding: 5px 0;
+    border-radius: 8px;
+    color: var(--text-dark);
+}
+
+.cal-days span.today {
+    background: var(--blue-primary);
+    color: var(--white);
+    font-weight: 800;
+}
+
+.widget-title {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.event-item {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.event-date {
+    width: 46px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    flex-shrink: 0;
+}
+
+.event-date strong { font-size: 0.92rem; }
+.event-date span { font-size: 0.66rem; font-weight: 700; }
+
+.bg-sky-date { background: #dbeafe; color: #1d4ed8; }
+.bg-blue-date { background: #e0e7ff; color: #3730a3; }
+.bg-cyan-date { background: #cffafe; color: #0e7490; }
+
+.event-body {
+    flex: 1;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.event-body strong { font-size: 0.78rem; }
+.event-body small { font-size: 0.68rem; opacity: 0.85; }
+
+.bg-sky-box { background: #eff6ff; color: #1e3a8a; }
+.bg-blue-box { background: #1d63dc; color: var(--white); }
+.bg-cyan-box { background: #0ea5e9; color: var(--white); }
+
+/* Table & Certificate */
+.table-wrap { overflow-x: auto; }
+.modern-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.modern-table th, .modern-table td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+.modern-table th { background: var(--blue-soft); color: var(--blue-dark); }
+
+.btn-soft-blue {
+    background: var(--blue-soft);
+    color: var(--blue-primary);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.locked-panel {
+    background: var(--blue-soft);
+    border: 1.5px dashed #93c5fd;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-top: 16px;
+    color: var(--blue-dark);
+}
+
+.locked-panel i { font-size: 2rem; margin-bottom: 8px; }
+
+.cert-paper {
+    background: var(--white);
+    border: 8px solid var(--blue-primary);
+    padding: 10px;
+    margin-top: 16px;
+}
+
+.cert-inner-border {
+    border: 2px solid var(--cyan-accent);
+    padding: 20px;
+}
+
+.cert-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.76rem;
+}
+
+.cert-logo-img { width: 56px; height: 56px; object-fit: contain; }
+.cert-student-pic { width: 56px; height: 68px; object-fit: cover; border: 2px solid var(--blue-primary); }
+.cert-inner-border h2 { color: var(--blue-primary); font-size: 1.45rem; }
+.cert-num { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px; }
+.cert-inner-border h1 { font-size: 1.35rem; border-bottom: 2px solid var(--blue-primary); display: inline-block; padding: 0 18px 4px; margin: 6px 0; }
+.cert-nis-line { font-weight: 700; color: var(--blue-primary); font-size: 0.82rem; margin-bottom: 10px; }
+.cert-desc-text { font-size: 0.82rem; line-height: 1.5; margin-bottom: 14px; }
+.cert-predikat-badge { display: inline-block; background: var(--blue-primary); color: var(--white); padding: 6px 18px; border-radius: 20px; font-weight: 800; font-size: 0.82rem; margin-bottom: 16px; }
+.cert-sign { text-align: right; font-size: 0.8rem; }
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 99;
+}
+
+.modal-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 540px;
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+
+.modal-user-info { display: flex; align-items: center; gap: 10px; }
+.close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+.review-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 12px; font-size: 0.84rem; }
+.review-box p { white-space: pre-wrap; margin-top: 6px; color: #334155; }
+
+/* Responsive untuk Layar Kecil / HP */
+@media (max-width: 1080px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+        margin: 0;
+        border-radius: 0;
+    }
+    .left-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    .nav-item { white-space: nowrap; }
+    .hero-grid, .metrics-grid, .courses-grid {
+        grid-template-columns: 1fr;
+    }
+    .right-sidebar {
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+    }
+}
+
+@media print {
+    body * { visibility: hidden; }
+    #certificate-printable, #certificate-printable * { visibility: visible; }
+    #certificate-printable { position: fixed; left: 0; top: 0; width: 100%; }
+}
+
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- LOGIN VIEW -->
+    <div id="login-view" class="login-wrapper">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="pill-blue">KURIKULUM MERDEKA • FASE F (2026)</div>
+                <img src="logo-sekolah.png" alt="Logo SMKN 2 Pangkep" class="login-logo" onerror="this.style.display='none'">
+                <h1>OtoLearn Digital</h1>
+                <p>Teknik Bodi Kendaraan Ringan • UPT SMK Negeri 2 Pangkep</p>
+            </div>
+
+            <div class="role-switcher">
+                <button type="button" class="role-btn active" onclick="switchLoginRole('siswa')">
+                    <i class="fa-solid fa-user-graduate"></i> Peserta Didik
+                </button>
+                <button type="button" class="role-btn" onclick="switchLoginRole('guru')">
+                    <i class="fa-solid fa-chalkboard-user"></i> Portal Guru
+                </button>
+            </div>
+
+            <!-- Form Login Siswa -->
+            <form id="form-login-siswa" onsubmit="handleLoginSiswa(event)" class="form-stack">
+                <div class="field">
+                    <label>Pilih Nama Peserta Didik (XII TBKR 1)</label>
+                    <select id="select-siswa" required>
+                        <option value="">-- Pilih Nama & NIS Anda --</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Password (Default: 1234)</label>
+                    <input type="password" id="pass-siswa" value="1234" placeholder="Masukkan password..." required>
+                </div>
+                <button type="submit" class="btn-blue-full">
+                    <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Dashboard Belajar
+                </button>
+            </form>
+
+            <!-- Form Login Guru -->
+            <form id="form-login-guru" onsubmit="handleLoginGuru(event)" class="form-stack hidden">
+                <div class="guru-preview-card">
+                    <img id="login-guru-avatar" src="asmarfoto.jpg" alt="Asmar, S.Pd., M.Pd" class="avatar-md">
+                    <div>
+                        <strong>Asmar, S.Pd., M.Pd</strong>
+                        <span>Guru Pengampu TBKR • SMKN 2 Pangkep</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>PIN / Password Guru (Default: guru2026)</label>
+                    <input type="password" id="pass-guru" value="guru2026" placeholder="Masukkan PIN Guru..." required>
+                </div>
+                <button type="submit" class="btn-blue-full">
+                    <i class="fa-solid fa-shield-halved"></i> Masuk Portal Monitoring Guru
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP SHELL (3-COLUMN MODERN DASHBOARD) -->
+    <div id="app-shell" class="app-shell hidden">
+        
+        <!-- LEFT SIDEBAR -->
+        <aside class="left-sidebar">
+            <div class="brand-area">
+                <img src="logo-sekolah.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+                <div>
+                    <strong>TBKR LMS</strong>
+                    <span>SMKN 2 Pangkep</span>
+                </div>
+            </div>
+
+            <div class="role-indicator" id="sidebar-role-badge">
+                <i class="fa-solid fa-user-graduate"></i> <span>Student</span>
+            </div>
+
+            <!-- Menu Siswa -->
+            <nav id="student-sidebar-nav" class="sidebar-nav">
+                <button type="button" class="nav-item active" id="menu-dashboard" onclick="switchPage('dashboard')">
+                    <i class="fa-solid fa-table-cells-large"></i> <span>Dashboard</span>
+                </button>
+                <button type="button" class="nav-item" id="menu-modul" onclick="switchPage('modul')">
+                    <i class="fa-solid fa-book-open"></i> <span>Elemen & Materi</span>
+                </button>
+                <button type="button" class="nav-item" id="menu-kuis" onclick="switchPage('kuis')">
+                    <i class="fa-solid fa-circle-question"></i> <span>Kuis Pilihan Ganda</span>
+                </button>
+                <button type="button" class="nav-item" id="menu-esai" onclick="switchPage('esai')">
+                    <i class="fa-solid fa-file-pen"></i> <span>Soal Tertulis</span>
+                </button>
+                <button type="button" class="nav-item" id="menu-praktek" onclick="switchPage('praktek')">
+                    <i class="fa-solid fa-screwdriver-wrench"></i> <span>Praktik Bengkel</span>
+                </button>
+                <button type="button" class="nav-item" id="menu-sertifikat" onclick="switchPage('sertifikat')">
+                    <i class="fa-solid fa-award"></i> <span>E-Sertifikat</span>
+                </button>
+            </nav>
+
+            <!-- Menu Guru -->
+            <nav id="teacher-sidebar-nav" class="sidebar-nav hidden">
+                <button type="button" class="nav-item active" id="menu-guru-monitor" onclick="switchTeacherSub('monitor')">
+                    <i class="fa-solid fa-users-viewfinder"></i> <span>Monitoring & Nilai</span>
+                </button>
+                <button type="button" class="nav-item" id="menu-guru-kurikulum" onclick="switchTeacherSub('kurikulum')">
+                    <i class="fa-solid fa-diagram-project"></i> <span>Struktur CP & ATP</span>
+                </button>
+                <button type="button" class="nav-item" onclick="exportRekapCSV()">
+                    <i class="fa-solid fa-file-excel"></i> <span>Export Rekap CSV</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" onclick="logout()" class="btn-logout-side">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- CENTER WORKSPACE -->
+        <main class="center-workspace">
+            <!-- Top Search & Header Bar -->
+            <header class="topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Cari elemen materi, TP, atau aktivitas belajar..." onkeyup="handleSearchFilter()">
+                </div>
+                <div class="topbar-actions">
+                    <span class="chip-info"><i class="fa-solid fa-calendar-check"></i> Fase F • 2026</span>
+                    <button type="button" onclick="logout()" class="btn-topbar-logout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+                    </button>
+                </div>
+            </header>
+
+            <!-- ================= STUDENT VIEWS ================= -->
+            <div id="student-pages">
+                
+                <!-- PAGE: DASHBOARD (Sesuai Referensi Gambar) -->
+                <div id="page-dashboard" class="page-view">
+                    <!-- Row 1: Blue Welcome Banner + Featured Course Card -->
+                    <div class="hero-grid">
+                        <div class="welcome-banner-blue">
+                            <span class="welcome-tag">XII TBKR 1 • SMKN 2 PANGKEP</span>
+                            <h2 id="hero-student-name">Halo, Siswa!</h2>
+                            <p>Selamat datang kembali di ruang belajar TBKR. Mari selesaikan materi & praktik bengkel hari ini!</p>
+                            <button type="button" class="btn-white-pill" onclick="switchPage('modul')">
+                                Lanjutkan Belajar <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="featured-card">
+                            <div class="featured-top">
+                                <div class="featured-icon"><i class="fa-solid fa-car-burst"></i></div>
+                                <div class="featured-meta">
+                                    <span class="badge-soft-blue">ALUR TUJUAN PEMBELAJARAN</span>
+                                    <h4>4 Elemen Utama TBKR</h4>
+                                    <small>17 Tujuan Pembelajaran • POS & K3LH</small>
+                                </div>
+                            </div>
+                            <div class="featured-stats-row">
+                                <span><i class="fa-solid fa-book"></i> 17 TP</span>
+                                <span><i class="fa-solid fa-list-check"></i> 10 PG</span>
+                                <span><i class="fa-solid fa-pen"></i> 4 Esai</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: 3 Stat Cards with Circular Progress Rings -->
+                    <div class="metrics-grid">
+                        <div class="metric-card bg-sky">
+                            <div class="metric-info">
+                                <span class="metric-title"><i class="fa-solid fa-book-open"></i> Materi TP</span>
+                                <strong class="metric-num" id="metric-tp-count">00</strong>
+                                <small id="metric-tp-sub">dari 17 TP selesai</small>
+                            </div>
+                            <div class="progress-ring" id="ring-tp" style="--pct: 0%">
+                                <span id="ring-tp-text">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card bg-indigo-soft">
+                            <div class="metric-info">
+                                <span class="metric-title"><i class="fa-solid fa-file-pen"></i> Asesmen</span>
+                                <strong class="metric-num" id="metric-task-count">00</strong>
+                                <small id="metric-task-sub">dari 3 tugas selesai</small>
+                            </div>
+                            <div class="progress-ring ring-indigo" id="ring-task" style="--pct: 0%">
+                                <span id="ring-task-text">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card bg-cyan-soft">
+                            <div class="metric-info">
+                                <span class="metric-title"><i class="fa-solid fa-award"></i> Total Progres</span>
+                                <strong class="metric-num" id="metric-total-num">00%</strong>
+                                <small>Syarat Sertifikat ≥75%</small>
+                            </div>
+                            <div class="progress-ring ring-cyan" id="ring-total" style="--pct: 0%">
+                                <span id="ring-total-text">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: My Courses (4 Elemen TBKR Grid) -->
+                    <div class="section-header-inline">
+                        <h3>Elemen Pembelajaran (My Courses)</h3>
+                        <div class="filter-pills">
+                            <span class="pill-active">Semua (4 Elemen)</span>
+                        </div>
+                    </div>
+
+                    <div class="courses-grid" id="dashboard-courses-grid"></div>
+                </div>
+
+                <!-- PAGE: MODUL & MATERI TP -->
+                <div id="page-modul" class="page-view hidden">
+                    <div class="content-card">
+                        <div class="card-head-row">
+                            <div>
+                                <h3>Modul Pembelajaran & Alur Tujuan Pembelajaran (ATP)</h3>
+                                <p class="muted">Pilih elemen di bawah ini untuk mempelajari ringkasan materi, video tutorial, dan menandai ketuntasan TP.</p>
+                            </div>
+                        </div>
+                        <div id="modul-elemen-selector" class="courses-grid"></div>
+                        <div id="modul-tp-detail" class="hidden mt-3"></div>
+                    </div>
+                </div>
+
+                <!-- PAGE: KUIS PILIHAN GANDA -->
+                <div id="page-kuis" class="page-view hidden">
+                    <div class="content-card">
+                        <div class="card-head-row">
+                            <div>
+                                <h3>Evaluasi Pilihan Ganda (Otomatis Nilai)</h3>
+                                <p class="muted">Jawab 10 soal kompetensi TBKR berikut sesuai POS dan K3LH.</p>
+                            </div>
+                            <span id="pg-score-pill" class="badge-soft-blue">Nilai: Belum Dikerjakan</span>
+                        </div>
+                        <form id="form-pg" onsubmit="submitPG(event)" class="form-stack mt-3">
+                            <div id="pg-questions-list" class="form-stack"></div>
+                            <button type="submit" class="btn-blue-full">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Jawaban & Hitung Nilai
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- PAGE: SOAL TERTULIS -->
+                <div id="page-esai" class="page-view hidden">
+                    <div class="content-card">
+                        <h3>Soal Tertulis / Uraian Analisis</h3>
+                        <p class="muted">Jawaban Anda akan otomatis masuk ke Portal Guru untuk diperiksa dan dinilai oleh Asmar, S.Pd., M.Pd.</p>
+                        <form id="form-esai" onsubmit="submitEsai(event)" class="form-stack mt-3">
+                            <div id="esai-questions-list" class="form-stack"></div>
+                            <button type="submit" class="btn-blue-full">
+                                <i class="fa-solid fa-floppy-disk"></i> Simpan & Kirim Jawaban Tertulis
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- PAGE: PRAKTIK BENGKEL -->
+                <div id="page-praktek" class="page-view hidden">
+                    <div class="content-card">
+                        <h3>Jobsheet & Laporan Praktik Bengkel</h3>
+                        <p class="muted">Pastikan seluruh checklist APD & K3LH terpenuhi sebelum mengisi laporan hasil praktik.</p>
+                        
+                        <form id="form-praktek" onsubmit="submitPraktek(event)" class="form-stack mt-3">
+                            <div class="field">
+                                <label>Elemen Praktik yang Dikerjakan</label>
+                                <select id="praktek-elemen" required>
+                                    <option value="Elemen 1 - Panel Bodi & Rangka">Elemen 1: Pelepasan, Perbaikan Ringan & Pengukuran Panel Bodi</option>
+                                    <option value="Elemen 2 - Kelistrikan Bodi & Aksesori">Elemen 2: Analisis Gangguan & Pemasangan Kelistrikan Bodi</option>
+                                    <option value="Elemen 3 - Pengecatan Bodi Kendaraan">Elemen 3: Persiapan Permukaan, Masking, Pengecatan & Color Matching</option>
+                                    <option value="Elemen 4 - Interior Bodi Kendaraan">Elemen 4: Pelepasan/Pemasangan Interior & Rancangan Cover Jok</option>
+                                </select>
+                            </div>
+
+                            <div class="k3-box">
+                                <strong><i class="fa-solid fa-helmet-safety"></i> Checklist Wajib APD & K3LH Bengkel:</strong>
+                                <label><input type="checkbox" required> Menggunakan Wearpack & Safety Shoes</label>
+                                <label><input type="checkbox" required> Menggunakan Safety Goggles & Sarung Tangan Kerja</label>
+                                <label><input type="checkbox" required> Menggunakan Respirator / Masker Kimia (saat pendempulan/pengecatan)</label>
+                                <label><input type="checkbox" required> Area kerja aman, alat sesuai POS & dalam pengawasan guru</label>
+                            </div>
+
+                            <div class="field">
+                                <label>Langkah Kerja & Hasil Pengukuran / Pemeriksaan</label>
+                                <textarea id="praktek-laporan" rows="4" placeholder="Tuliskan alat yang digunakan, langkah kerja sesuai POS, serta hasil pemeriksaan..." required></textarea>
+                            </div>
+
+                            <div class="field">
+                                <label>Dokumentasi Foto Praktik (Opsional)</label>
+                                <input type="file" id="praktek-foto" accept="image/*" onchange="previewPraktekImage(event)">
+                                <img id="praktek-preview" class="preview-img hidden" alt="Preview Praktik">
+                            </div>
+
+                            <button type="submit" class="btn-blue-full">
+                                <i class="fa-solid fa-check-double"></i> Kirim Laporan Praktik ke Guru
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- PAGE: E-SERTIFIKAT -->
+                <div id="page-sertifikat" class="page-view hidden">
+                    <div class="content-card text-center">
+                        <h3>E-Sertifikat Kompetensi Peserta Didik</h3>
+                        <p class="muted">Terbuka otomatis jika progres belajar Anda mencapai minimal <strong>75%</strong>.</p>
+                        
+                        <div id="cert-locked-box" class="locked-panel">
+                            <i class="fa-solid fa-lock"></i>
+                            <p>Sertifikat masih terkunci. Selesaikan materi TP, Pilihan Ganda, Tertulis, dan Praktik hingga mencapai 75%.</p>
+                        </div>
+
+                        <div id="cert-unlocked-box" class="hidden">
+                            <div id="certificate-printable" class="cert-paper">
+                                <div class="cert-inner-border">
+                                    <div class="cert-head">
+                                        <img src="logo-sekolah.png" alt="Logo" class="cert-logo-img" onerror="this.style.display='none'">
+                                        <div>
+                                            PEMERINTAH PROVINSI SULAWESI SELATAN<br>
+                                            DINAS PENDIDIKAN<br>
+                                            <strong>UPT SMK NEGERI 2 PANGKEP</strong><br>
+                                            <small>Jl. Tonasa II Bungoro Kab. Pangkep</small>
+                                        </div>
+                                        <img id="cert-photo-img" src="" alt="Foto Siswa" class="cert-student-pic">
+                                    </div>
+                                    <h2>SERTIFIKAT KOMPETENSI</h2>
+                                    <p class="cert-num">Nomor: 421.5 / TBKR-2026 / SMKN2PKP</p>
+                                    <p>Diberikan kepada:</p>
+                                    <h1 id="cert-name-text">NAMA SISWA</h1>
+                                    <p id="cert-nis-text" class="cert-nis-line">NIS: 000000 • Kelas: XII TBKR 1</p>
+                                    <p class="cert-desc-text">Telah menyelesaikan pembelajaran dan asesmen Fase F Konsentrasi Keahlian <strong>Teknik Bodi Kendaraan Ringan</strong> (Panel Bodi & Rangka, Kelistrikan Bodi, Pengecatan Bodi, dan Interior Bodi Kendaraan) dengan predikat:</p>
+                                    <div id="cert-predikat" class="cert-predikat-badge">KOMPETEN</div>
+                                    <div class="cert-sign">
+                                        Pangkep, Desember 2026<br>
+                                        Guru Pengampu Mata Pelajaran,<br><br><br>
+                                        <strong>Asmar, S.Pd., M.Pd</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="window.print()" class="btn-blue-full mt-3">
+                                <i class="fa-solid fa-print"></i> Cetak / Simpan PDF Sertifikat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= TEACHER VIEWS ================= -->
+            <div id="teacher-pages" class="hidden">
+                <div id="teacher-sub-monitor">
+                    <div class="welcome-banner-blue mb-3">
+                        <span class="welcome-tag">PORTAL MONITORING & PENILAIAN GURU</span>
+                        <h2>Selamat Datang, Asmar, S.Pd., M.Pd</h2>
+                        <p>Pantau progres 21 peserta didik kelas XII TBKR 1, periksa jawaban tertulis, dan berikan nilai praktik secara langsung.</p>
+                    </div>
+
+                    <div class="metrics-grid mb-3">
+                        <div class="metric-card bg-sky">
+                            <div class="metric-info">
+                                <span class="metric-title">Total Siswa</span>
+                                <strong class="metric-num" id="t-stat-total">21</strong>
+                                <small>Kelas XII TBKR 1</small>
+                            </div>
+                            <div class="progress-ring" style="--pct: 100%"><span>100%</span></div>
+                        </div>
+                        <div class="metric-card bg-indigo-soft">
+                            <div class="metric-info">
+                                <span class="metric-title">Rata-rata Progres</span>
+                                <strong class="metric-num" id="t-stat-avg">0%</strong>
+                                <small>Ketuntasan Kelas</small>
+                            </div>
+                            <div class="progress-ring ring-indigo" id="t-ring-avg" style="--pct: 0%"><span id="t-ring-avg-txt">0%</span></div>
+                        </div>
+                        <div class="metric-card bg-cyan-soft">
+                            <div class="metric-info">
+                                <span class="metric-title">Lulus Sertifikat</span>
+                                <strong class="metric-num" id="t-stat-cert">0</strong>
+                                <small>Progres ≥ 75%</small>
+                            </div>
+                            <div class="progress-ring ring-cyan" style="--pct: 75%"><span>≥75%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-head-row">
+                            <div>
+                                <h3>Daftar Peserta Didik & Rekap Nilai</h3>
+                                <p class="muted">Klik tombol "Periksa & Nilai" untuk menilai jawaban tertulis dan laporan praktik siswa.</p>
+                            </div>
+                            <button type="button" onclick="exportRekapCSV()" class="btn-soft-blue">
+                                <i class="fa-solid fa-file-excel"></i> Download CSV
+                            </button>
+                        </div>
+                        <div class="table-wrap mt-2">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Peserta Didik</th>
+                                        <th>Progres</th>
+                                        <th>PG</th>
+                                        <th>Tertulis</th>
+                                        <th>Praktik</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="teacher-sub-kurikulum" class="hidden">
+                    <div class="content-card">
+                        <h3>Alur Tujuan Pembelajaran (ATP) Fase F TBKR</h3>
+                        <p class="muted">Acuan pembelajaran 4 Elemen & 17 Tujuan Pembelajaran UPT SMKN 2 Pangkep.</p>
+                        <div class="form-stack mt-3">
+                            <div class="k3-box">
+                                <strong>TAHAP 1: DASAR & IDENTIFIKASI</strong>
+                                <p>TP 1.1 (POS & K3LH) → TP 2.1 (Gangguan Listrik) → TP 3.1 (Prosedur Cat) → TP 4.1 (Prosedur Interior) → TP 1.2 (Konstruksi Bodi) → TP 3.2 (Persiapan Alat & Bahan Cat)</p>
+                            </div>
+                            <div class="k3-box">
+                                <strong>TAHAP 2: PENERAPAN & PERANCANGAN</strong>
+                                <p>TP 1.3 (Perbaikan Panel) → TP 2.3 (Bongkar Pasang Listrik) → TP 3.3 (Metode Pengecatan) → TP 4.2 (Bongkar Pasang Interior) → TP 1.4 (Desain Panel/CAD) → TP 4.3 (Desain Cover Jok)</p>
+                            </div>
+                            <div class="k3-box">
+                                <strong>TAHAP 3: ANALISIS & EVALUASI</strong>
+                                <p>TP 2.2 (Analisis Gangguan Listrik) → TP 1.5 (Pengukuran Dimensi Rangka) → TP 2.4 (Evaluasi Listrik) → TP 3.4 (Color Matching & Cacat Cat) → TP 4.4 (Evaluasi Interior)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- RIGHT SIDEBAR (PROFILE CARD + CALENDAR + UPCOMING EVENTS) -->
+        <aside class="right-sidebar">
+            <!-- Blue Profile Card (Sesuai Gambar Referensi) -->
+            <div class="profile-card-blue">
+                <div class="profile-top-row">
+                    <div class="profile-avatar-wrap" onclick="triggerProfileUpload()" title="Klik untuk ganti foto profil">
+                        <img id="right-profile-avatar" src="asmarfoto.jpg" alt="Profil">
+                        <span class="cam-dot"><i class="fa-solid fa-camera"></i></span>
+                    </div>
+                    <div class="profile-text">
+                        <strong id="right-profile-name">Nama Pengguna</strong>
+                        <span id="right-profile-role">Student • XII TBKR 1</span>
+                    </div>
+                    <i class="fa-solid fa-bell bell-icon"></i>
+                </div>
+                <input type="file" id="profile-file-input" accept="image/*" class="hidden" onchange="handleProfilePhotoChange(event)">
+                
+                <div class="profile-links">
+                    <button type="button" onclick="triggerProfileUpload()">
+                        <i class="fa-solid fa-user-pen"></i> Ganti Foto Profil
+                    </button>
+                    <button type="button" id="btn-quick-cert" onclick="switchPage('sertifikat')">
+                        <i class="fa-solid fa-award"></i> Status E-Sertifikat
+                    </button>
+                    <button type="button" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Keluar Akun
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Mini Calendar Widget -->
+            <div class="widget-card">
+                <div class="cal-header">
+                    <button type="button" onclick="changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <strong id="cal-month-year">Desember 2026</strong>
+                    <button type="button" onclick="changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="cal-weekdays">
+                    <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                </div>
+                <div class="cal-days" id="cal-days-grid"></div>
+            </div>
+
+            <!-- Upcoming Events / Agenda Praktik Bengkel -->
+            <div class="widget-card">
+                <h4 class="widget-title">Agenda Pembelajaran</h4>
+                <div class="event-list">
+                    <div class="event-item">
+                        <div class="event-date bg-sky-date">
+                            <strong>05</strong><span>Des</span>
+                        </div>
+                        <div class="event-body bg-sky-box">
+                            <strong>Praktik Panel & Rangka</strong>
+                            <small>Bengkel TBKR • 08:00 WITA</small>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date bg-blue-date">
+                            <strong>10</strong><span>Des</span>
+                        </div>
+                        <div class="event-body bg-blue-box">
+                            <strong>Asesmen Kuis & Tertulis</strong>
+                            <small>Evaluasi 4 Elemen Fase F</small>
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-date bg-cyan-date">
+                            <strong>15</strong><span>Des</span>
+                        </div>
+                        <div class="event-body bg-cyan-box">
+                            <strong>Uji Pengecatan & Interior</strong>
+                            <small>Penilaian Akhir Semester</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- MODAL PENILAIAN GURU -->
+    <div id="grading-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-user-info">
+                    <img id="modal-avatar" src="" alt="Foto" class="avatar-sm">
+                    <h3 id="modal-title">Periksa Tugas Siswa</h3>
+                </div>
+                <button type="button" onclick="closeGradingModal()" class="close-btn">&times;</button>
+            </div>
+            <div class="form-stack">
+                <div class="review-box">
+                    <strong>1. Jawaban Soal Tertulis (Esai):</strong>
+                    <p id="modal-esai-text">Belum ada jawaban.</p>
+                    <div class="field mt-2">
+                        <label>Nilai Soal Tertulis (0 - 100)</label>
+                        <input type="number" id="input-nilai-esai" min="0" max="100" placeholder="85">
+                    </div>
+                </div>
+                <div class="review-box">
+                    <strong>2. Laporan Praktik Bengkel:</strong>
+                    <p id="modal-praktek-text">Belum mengirim laporan praktik.</p>
+                    <div class="field mt-2">
+                        <label>Nilai Praktik Bengkel (0 - 100)</label>
+                        <input type="number" id="input-nilai-praktek" min="0" max="100" placeholder="90">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Catatan / Umpan Balik Guru</label>
+                    <input type="text" id="input-catatan-guru" placeholder="Tuliskan catatan untuk siswa...">
+                </div>
+                <button type="button" onclick="saveTeacherGrade()" class="btn-blue-full">
+                    <i class="fa-solid fa-check"></i> Simpan Nilai Siswa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+var MODUL_ELEMEN = [
+    {
+        id: "elemen1",
+        kode: "ELEMEN 1",
+        judul: "Panel Bodi dan Rangka",
+        cp: "Peserta didik mampu memahami klasifikasi konstruksi bodi kendaraan, menganalisis efek tumbukan, estimasi kerusakan, pelepasan/pemasangan dan perbaikan ringan panel bodi, pengelasan panel, pengukuran dimensi panel utama, pendempulan, serta merancang panel baja/fiberglass dengan CAD sesuai POS dan K3LH.",
+        tps: [
+            {
+                kode: "TP 1.1",
+                judul: "Memahami POS, K3LH dan Penggunaan APD",
+                ringkasan: [
+                    "POS (Prosedur Operasional Standar): Pedoman tertulis agar pekerjaan aman, konsisten, dan sesuai standar pabrikan.",
+                    "K3LH: Keselamatan dan Kesehatan Kerja serta Lingkungan Hidup untuk mencegah kecelakaan dan pencemaran limbah bengkel.",
+                    "APD Wajib: Safety helmet, safety shoes, safety goggles, sarung tangan kerja, respirator/masker kimia, ear plug/muff, dan wearpack.",
+                    "Potensi Bahaya: Mekanis (benda tajam), listrik (korsleting), kimia (uap cat/thinner), fisik (kebisingan/debu), dan lingkungan."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Pengenalan+K3+dan+APD+di+bengkel+otomotif"
+            },
+            {
+                kode: "TP 1.2",
+                judul: "Mengklasifikasi Konstruksi Panel Bodi dan Rangka",
+                ringkasan: [
+                    "Body on Frame: Rangka terpisah sebagai penopang utama (kuat, digunakan pada kendaraan niaga/SUV).",
+                    "Monocoque / Unibody: Bodi dan rangka menyatu (lebih ringan, aerodinamis, umum pada mobil penumpang).",
+                    "Komponen Utama: Hood (kap mesin), Fender, Door, Roof, Quarter panel, Trunk lid, Bumper, Rocker panel.",
+                    "Material Bodi: Baja, Aluminium, Fiberglass (komposit), dan Plastik otomotif."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Unibody+vs+Body+on+Frame+konstruksi+bodi+mobil"
+            },
+            {
+                kode: "TP 1.3",
+                judul: "Pelepasan, Pemasangan & Perbaikan Ringan Panel Bodi",
+                ringkasan: [
+                    "Jenis Kerusakan: Dent (penyok), Scratch (goresan), Crack (retak), Corrosion (korosi), dan Deformasi.",
+                    "Peralatan Utama: Body hammer, dolly, panel stand, clamp, serta alat pemeriksaan celah panel.",
+                    "Prinsip Kerja: Identifikasi sambungan/pengunci sebelum melepas; periksa kesimetrisan dan celah antarpanel saat memasang."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Dasar+perbaikan+panel+bodi+kendaraan+hammer+dolly"
+            },
+            {
+                kode: "TP 1.4",
+                judul: "Merancang & Membuat Panel (Baja, Fiberglass & CAD)",
+                ringkasan: [
+                    "Tahapan Perancangan: Identifikasi kebutuhan → sketsa → pemilihan material → gambar teknik/CAD → prototipe → evaluasi.",
+                    "Panel Fiberglass: Komposit serat kaca dan resin (ringan, tahan karat, butuh APD pernapasan khusus).",
+                    "Aplikasi CAD: AutoCAD, SolidWorks, Fusion 360, atau Inventor untuk presisi dimensi komponen."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Pengenalan+desain+CAD+otomotif+panel+fiberglass"
+            },
+            {
+                kode: "TP 1.5",
+                judul: "Mengevaluasi Penggantian & Pengukuran Dimensi Rangka",
+                ringkasan: [
+                    "Alat Ukur: Mistar baja, jangka sorong, meteran, feeler gauge (celah), frame measuring system, dan laser measuring system.",
+                    "Aspek Pemeriksaan: Kelurusan rangka, jarak titik referensi diagonal, celah pintu/kap mesin, serta posisi lubang baut."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Automotive+body+frame+measuring+mengukur+celah+panel"
+            }
+        ]
+    },
+    {
+        id: "elemen2",
+        kode: "ELEMEN 2",
+        judul: "Kelistrikan Bodi dan Aksesori",
+        cp: "Peserta didik mampu menganalisa gangguan pada sistem lampu otomotif, power window, central lock, wiper, mirror, sunroof, mengevaluasi kinerja kelistrikan bodi, serta pemasangan aksesori trim/body kit sesuai POS dan K3LH.",
+        tps: [
+            {
+                kode: "TP 2.1",
+                judul: "Memahami Gangguan Sistem Kelistrikan Bodi & Aksesori",
+                ringkasan: [
+                    "Komponen Utama: Baterai, Fuse (sekring pengaman arus berlebih), Relay, Switch, Wiring harness, Motor listrik, dan ECU/Control Module.",
+                    "Jenis Sistem: Sistem penerangan (lampu), Power Window, Central Lock, Wiper, Electric Mirror, dan Sunroof."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Tutorial+sistem+lampu+kendaraan+kelistrikan+bodi"
+            },
+            {
+                kode: "TP 2.2",
+                judul: "Menganalisis Gangguan Kelistrikan Bodi & Aksesori",
+                ringkasan: [
+                    "Urutan Analisis: Identifikasi keluhan → amati gejala → baca wiring diagram → cek sekring/relay/konektor → ukur tegangan dengan multimeter.",
+                    "Catatan Keselamatan: Sistem Airbag (SRS) tidak boleh diukur sembarangan tanpa prosedur khusus pabrikan."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Power+window+and+central+lock+circuit+troubleshooting"
+            },
+            {
+                kode: "TP 2.3",
+                judul: "Melaksanakan Pelepasan & Pemasangan Kelistrikan Bodi",
+                ringkasan: [
+                    "Prosedur Aman: Lepas terminal negatif baterai sebelum membongkar komponen kelistrikan bertegangan.",
+                    "Peralatan: Multimeter, scan tool, fuse tester, wiring diagram, dan hand tools."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Wiper+circuit+and+power+door+lock+installation"
+            },
+            {
+                kode: "TP 2.4",
+                judul: "Mengevaluasi Kinerja Kelistrikan Bodi & Aksesori",
+                ringkasan: [
+                    "Kriteria Evaluasi: Intensitas cahaya lampu, kecepatan naik-turun kaca power window, keserentakan central lock, serta posisi parkir wiper.",
+                    "Dokumentasi: Mencatat hasil pemeriksaan pada tabel evaluasi fungsi kelistrikan."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Interior+lighting+and+automotive+electrical+inspection"
+            }
+        ]
+    },
+    {
+        id: "elemen3",
+        kode: "ELEMEN 3",
+        judul: "Pengecatan Bodi Kendaraan",
+        cp: "Peserta didik mampu memahami prosedur persiapan panel, pemakaian bodi sealer, persiapan alat & bahan, metode pendempulan, surfacer, masking, color matching, color mixing, touch up, pengecatan plastik, mengatasi kegagalan pengecatan, serta polishing & coating.",
+        tps: [
+            {
+                kode: "TP 3.1",
+                judul: "Memahami Prosedur & Struktur Lapisan Pengecatan Bodi",
+                ringkasan: [
+                    "Struktur Lapisan Cat: 1. Substrate (panel dasar) → 2. Primer (daya lekat & anti karat) → 3. Surfacer (perata permukaan) → 4. Basecoat (warna) → 5. Clearcoat (pelindung & kilap).",
+                    "Jenis Cat: Solid, Metallic (partikel logam), Pearl (pigmen mutiara), dan Matte (doff)."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Pengenalan+proses+pengecatan+bodi+kendaraan+lapisan+cat"
+            },
+            {
+                kode: "TP 3.2",
+                judul: "Identifikasi Persiapan Material & Peralatan Pengecatan",
+                ringkasan: [
+                    "Material: Body filler (dempul), primer, surfacer, basecoat, clearcoat, thinner/reducer, degreaser (pembersih minyak), dan masking tape.",
+                    "Peralatan: Spray gun, kompresor udara (dilengkapi air filter/regulator), spray booth, dan viscosity cup.",
+                    "Masking: Menutup bagian kaca, ban, lampu, dan trim agar tidak terkena kabut cat (overspray)."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Automotive+masking+process+and+paint+preparation"
+            },
+            {
+                kode: "TP 3.3",
+                judul: "Menerapkan Prosedur & Metode Pengecatan Bodi",
+                ringkasan: [
+                    "Pengecatan Panel Plastik: Wajib menggunakan adhesion promoter agar lapisan cat melekat kuat pada plastik.",
+                    "Polishing vs Coating: Polishing menyempurnakan permukaan & menghilangkan cacat ringan; Coating memberi lapisan proteksi jangka panjang."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Proses+pendempulan+surfacer+dan+polishing+bodi+mobil"
+            },
+            {
+                kode: "TP 3.4",
+                judul: "Evaluasi Color Matching & Mengatasi Kegagalan Pengecatan",
+                ringkasan: [
+                    "Color Matching & Mixing: Menyesuaikan warna cat baru berdasarkan kode warna kendaraan dan pencahayaan standar.",
+                    "Jenis Cacat Cat: Orange peel (kulit jeruk), Runs/sagging (cat meleleh), Fish eye (cekungan akibat kontaminasi minyak/silikon), Blistering (gelembung), dan Dust contamination."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Color+matching+automotive+paint+and+paint+defects"
+            }
+        ]
+    },
+    {
+        id: "elemen4",
+        kode: "ELEMEN 4",
+        judul: "Interior Bodi Kendaraan",
+        cp: "Peserta didik mampu melaksanakan pelepasan, pemasangan dan perawatan kaca, kaca film, plafon (headliner), trimming, merancang pembuatan cover jok, dashboard, sabuk pengaman, serta karpet bodi sesuai POS dan K3LH.",
+        tps: [
+            {
+                kode: "TP 4.1",
+                judul: "Memahami Prosedur Pelepasan, Pemasangan & Perawatan Interior",
+                ringkasan: [
+                    "Komponen Interior: Dashboard, door trim, headliner (plafon), seat (jok), carpet, seat belt, windshield, dan console.",
+                    "Material Interior: Kain (fabric), kulit asli, kulit sintetis, plastik otomotif, dan busa."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Pengenalan+komponen+dan+perawatan+interior+mobil"
+            },
+            {
+                kode: "TP 4.2",
+                judul: "Melaksanakan Bongkar Pasang & Perawatan Interior",
+                ringkasan: [
+                    "Jenis Kaca: Laminated glass (kaca depan, menahan pecahan agar tidak berhamburan) vs Tempered glass (kaca samping/belakang, pecah menjadi butiran kecil).",
+                    "Kaca Film: Mengurangi panas matahari, silau, serta menjaga privasi kabin.",
+                    "Keselamatan Dashboard & Seat Belt: Perhatikan konektor airbag pada dashboard dan mekanisme retractor/pretensioner sabuk pengaman."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Pemasangan+kaca+film+dan+perbaikan+plafon+mobil"
+            },
+            {
+                kode: "TP 4.3",
+                judul: "Merancang Pembuatan Cover Jok Kendaraan",
+                ringkasan: [
+                    "Tahapan Desain Cover Jok: Ukur dimensi jok → sketsa desain → pilih bahan (kulit sintetis/kain) → buat pola → menjahit → evaluasi.",
+                    "Aspek Keselamatan: Pada jok yang dilengkapi Side Airbag, jahitan dan bahan cover tidak boleh menghalangi pengembangan airbag."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Desain+cover+jok+mobil+dan+pola+upholstery"
+            },
+            {
+                kode: "TP 4.4",
+                judul: "Mengevaluasi Penerapan Pelepasan & Pemasangan Interior",
+                ringkasan: [
+                    "Standar Hasil: Terpasang presisi tanpa bunyi abnormal (rattling), tidak mengganggu kelistrikan/airbag, bersih, dan nyaman."
+                ],
+                videoUrl: "https://www.youtube.com/results?search_query=Evaluasi+dan+pemeriksaan+komponen+interior+mobil"
+            }
+        ]
+    }
+];
+
+// Bank Soal Pilihan Ganda (10 Soal Komprehensif)
+var SOAL_PG = [
+    {
+        q: "1. Alat Pelindung Diri (APD) yang wajib digunakan teknisi saat melakukan penyemprotan cat (spraying) untuk mencegah terhirupnya uap kimia berbahaya adalah...",
+        options: ["Ear plug", "Respirator / Masker kimia", "Safety helmet", "Apron kulit las"],
+        answer: 1
+    },
+    {
+        q: "2. Konstruksi bodi kendaraan yang menggabungkan bodi dan struktur rangka penopang menjadi satu kesatuan sehingga bobotnya lebih ringan adalah...",
+        options: ["Body on Frame", "Ladder Frame", "Monocoque / Unibody", "Tubular Chassis"],
+        answer: 2
+    },
+    {
+        q: "3. Alat ukur yang paling tepat digunakan untuk memeriksa kerataan dan lebar celah (gap) antara pintu dan fender kendaraan adalah...",
+        options: ["Mistar baja", "Feeler gauge", "Mikrometer sekrup", "Hydrometer"],
+        answer: 1
+    },
+    {
+        q: "4. Komponen sistem kelistrikan bodi yang berfungsi melindungi rangkaian dari kerusakan akibat arus berlebih atau hubungan singkat adalah...",
+        options: ["Relay", "Fuse (Sekring)", "Actuator", "Wiring harness"],
+        answer: 1
+    },
+    {
+        q: "5. Urutan struktur lapisan pengecatan bodi kendaraan dari permukaan logam dasar hingga lapisan paling luar yang benar adalah...",
+        options: [
+            "Substrate → Primer → Surfacer → Basecoat → Clearcoat",
+            "Substrate → Basecoat → Primer → Surfacer → Clearcoat",
+            "Primer → Substrate → Clearcoat → Basecoat → Surfacer",
+            "Surfacer → Primer → Substrate → Basecoat → Clearcoat"
+        ],
+        answer: 0
+    },
+    {
+        q: "6. Kegagalan pengecatan berupa munculnya cekungan-cekungan kecil menyerupai mata ikan akibat permukaan panel terkontaminasi minyak atau silikon disebut...",
+        options: ["Orange peel", "Runs / Sagging", "Fish eye", "Blistering"],
+        answer: 2
+    },
+    {
+        q: "7. Bahan kimia khusus yang wajib diaplikasikan sebelum mengecat panel berbahan plastik agar cat memiliki daya lekat yang kuat adalah...",
+        options: ["Degreaser", "Adhesion promoter", "Hardener", "Body sealer"],
+        answer: 1
+    },
+    {
+        q: "8. Jenis kaca kendaraan yang terdiri dari dua lapisan kaca dengan lapisan film plastik di tengahnya sehingga pecahan tetap tertahan saat benturan dan umum dipakai pada kaca depan (windshield) adalah...",
+        options: ["Tempered glass", "Laminated glass", "Acrylic glass", "Polarized glass"],
+        answer: 1
+    },
+    {
+        q: "9. Hal krusial yang wajib diperhatikan saat merancang dan memasang cover jok pada kendaraan modern yang memiliki fitur Side Airbag adalah...",
+        options: [
+            "Menggunakan bahan kulit paling tebal",
+            "Menjahit mati seluruh sisi samping jok",
+            "Desain dan jahitan tidak boleh menghalangi pengembangan sistem airbag",
+            "Menggunakan warna yang kontras dengan dashboard"
+        ],
+        answer: 2
+    },
+    {
+        q: "10. Proses menutup bagian kaca, ban, dan trim kendaraan menggunakan kertas dan lakban khusus agar terlindungi dari kabut cat (overspray) disebut...",
+        options: ["Polishing", "Masking", "Sanding", "Color mixing"],
+        answer: 1
+    }
+];
+
+// Soal Tertulis / Esai Analisis
+var SOAL_ESAI = [
+    "1. Jelaskan perbedaan utama antara konstruksi bodi Body on Frame dan Monocoque/Unibody beserta contoh penggunaannya!",
+    "2. Sebuah kendaraan datang ke bengkel dengan keluhan kaca power window pintu depan kiri tidak mau bergerak, sedangkan pintu lainnya normal. Tuliskan langkah-langkah analisis gangguan secara sistematis sesuai POS!",
+    "3. Jelaskan penyebab terjadinya cacat pengecatan 'Orange Peel' (kulit jeruk) dan 'Runs/Sagging' (cat meleleh), serta bagaimana cara mengatasinya!",
+    "4. Mengapa pekerjaan pelepasan dashboard dan pembuatan cover jok harus memperhatikan sistem keselamatan seperti Airbag dan Seat Belt Pretensioner?"
+];
+
+
+const FALLBACK_STUDENTS = [
+    { no: 1, nis: "240267", nama: "ADITYA WARMAN", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 2, nis: "240305", nama: "AIDIL AQSA WAHYUDDIN", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 3, nis: "240238", nama: "ARIL", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 4, nis: "240308", nama: "ASWAN ASWAR", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 5, nis: "240342", nama: "BATARA UCIHA AUGHIE", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 6, nis: "240309", nama: "FIRMANSYAH", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 7, nis: "240311", nama: "HAERUL", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 8, nis: "240314", nama: "M. IKBAL NUR", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 9, nis: "240350", nama: "M. ZAKY FAUZAN", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 10, nis: "240386", nama: "MARSUQ WAL IKRAM", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 11, nis: "240317", nama: "MUH. ALIM DERMAWAN. B", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 12, nis: "240282", nama: "MUH. FAJAR", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 13, nis: "240320", nama: "MUH. GAZY GHIFARI", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 14, nis: "240286", nama: "MUH. REYHAN", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 15, nis: "240255", nama: "MUHAMMAD ALIF", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 16, nis: "240290", nama: "MUHAMMAD ARDYANSYA", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 17, nis: "240325", nama: "MUHAMMAD BAGUS ABDILLAH", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 18, nis: "240292", nama: "MUHAMMAD RISMAN", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 19, nis: "240294", nama: "RAHMAT AKBAR", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 20, nis: "240265", nama: "RISAL", jk: "L", pass: "1234", kelas: "XII TBKR 1" },
+    { no: 21, nis: "240299", nama: "SAWAL", jk: "L", pass: "1234", kelas: "XII TBKR 1" }
+];
+const ACTIVE_STUDENTS = (typeof STUDENTS_DATA !== "undefined" && Array.isArray(STUDENTS_DATA)) ? STUDENTS_DATA : FALLBACK_STUDENTS;
+
+const STORAGE_KEY = "LMS_TBKR_SMKN2PANGKEP_2026_ASMAR";
+const TEACHER_PHOTO_KEY = "LMS_TBKR_TEACHER_PHOTO_V2";
+let currentRole = null; // 'siswa' | 'guru'
+let currentStudent = null;
+let gradingStudentNis = null;
+let calDate = new Date(2026, 11, 2); // Desember 2026
+
+function getDefaultAvatar(name, bg = "1d63dc") {
+    return `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=${bg}&color=fff&bold=true&size=128`;
+}
+
+function getTeacherPhoto() {
+    return localStorage.getItem(TEACHER_PHOTO_KEY) || "asmarfoto.jpg";
+}
+
+function getDB() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+
+    const initialDB = {};
+    ACTIVE_STUDENTS.forEach(s => {
+        initialDB[s.nis] = {
+            nis: s.nis,
+            nama: s.nama,
+            kelas: s.kelas,
+            photo: "",
+            completedTPs: [],
+            pgScore: null,
+            pgAnswers: {},
+            esaiAnswers: {},
+            esaiScore: null,
+            praktekData: null,
+            praktekScore: null,
+            catatanGuru: ""
+        };
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(initialDB));
+    return initialDB;
+}
+
+function saveDB(db) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    const select = document.getElementById("select-siswa");
+    ACTIVE_STUDENTS.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.nis;
+        opt.textContent = `${s.no}. ${s.nama} (${s.nis})`;
+        select.appendChild(opt);
+    });
+
+    const loginGuruImg = document.getElementById("login-guru-avatar");
+    loginGuruImg.src = getTeacherPhoto();
+    loginGuruImg.onerror = function() {
+        this.onerror = null;
+        this.src = getDefaultAvatar("Asmar S.Pd M.Pd");
+    };
+
+    renderCalendar();
+});
+
+function switchLoginRole(role) {
+    const btns = document.querySelectorAll(".role-btn");
+    const formSiswa = document.getElementById("form-login-siswa");
+    const formGuru = document.getElementById("form-login-guru");
+
+    if (role === "siswa") {
+        btns[0].classList.add("active");
+        btns[1].classList.remove("active");
+        formSiswa.classList.remove("hidden");
+        formGuru.classList.add("hidden");
+    } else {
+        btns[1].classList.add("active");
+        btns[0].classList.remove("active");
+        formGuru.classList.remove("hidden");
+        formSiswa.classList.add("hidden");
+    }
+}
+
+function handleLoginSiswa(e) {
+    e.preventDefault();
+    const nis = document.getElementById("select-siswa").value;
+    const pass = document.getElementById("pass-siswa").value;
+    const student = ACTIVE_STUDENTS.find(s => s.nis === nis);
+
+    if (!student) return alert("Silakan pilih nama Anda terlebih dahulu.");
+    if (pass !== student.pass) return alert("Password salah! Default: 1234");
+
+    currentRole = "siswa";
+    currentStudent = student;
+
+    document.getElementById("login-view").classList.add("hidden");
+    document.getElementById("app-shell").classList.remove("hidden");
+    document.getElementById("student-sidebar-nav").classList.remove("hidden");
+    document.getElementById("teacher-sidebar-nav").classList.add("hidden");
+    document.getElementById("student-pages").classList.remove("hidden");
+    document.getElementById("teacher-pages").classList.add("hidden");
+    document.getElementById("btn-quick-cert").classList.remove("hidden");
+    document.getElementById("sidebar-role-badge").innerHTML = `<i class="fa-solid fa-user-graduate"></i> <span>Student</span>`;
+
+    initStudentDashboard();
+}
+
+function handleLoginGuru(e) {
+    e.preventDefault();
+    const pin = document.getElementById("pass-guru").value;
+    if (pin !== "guru2026") return alert("PIN Guru salah! Default: guru2026");
+
+    currentRole = "guru";
+    currentStudent = null;
+
+    document.getElementById("login-view").classList.add("hidden");
+    document.getElementById("app-shell").classList.remove("hidden");
+    document.getElementById("student-sidebar-nav").classList.add("hidden");
+    document.getElementById("teacher-sidebar-nav").classList.remove("hidden");
+    document.getElementById("student-pages").classList.add("hidden");
+    document.getElementById("teacher-pages").classList.remove("hidden");
+    document.getElementById("btn-quick-cert").classList.add("hidden");
+    document.getElementById("sidebar-role-badge").innerHTML = `<i class="fa-solid fa-chalkboard-user"></i> <span>Teacher</span>`;
+
+    document.getElementById("right-profile-name").textContent = "Asmar, S.Pd., M.Pd";
+    document.getElementById("right-profile-role").textContent = "Guru Pengampu TBKR";
+    const rightImg = document.getElementById("right-profile-avatar");
+    rightImg.src = getTeacherPhoto();
+    rightImg.onerror = function() {
+        this.onerror = null;
+        this.src = getDefaultAvatar("Asmar S.Pd M.Pd");
+    };
+
+    renderTeacherDashboard();
+}
+
+function logout() {
+    currentRole = null;
+    currentStudent = null;
+    document.getElementById("app-shell").classList.add("hidden");
+    document.getElementById("login-view").classList.remove("hidden");
+}
+
+function triggerProfileUpload() {
+    document.getElementById("profile-file-input").click();
+}
+
+function handleProfilePhotoChange(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const canvas = document.createElement("canvas");
+            const maxDim = 240;
+            let w = img.width, h = img.height;
+            if (w > h) { if (w > maxDim) { h *= maxDim / w; w = maxDim; } }
+            else { if (h > maxDim) { w *= maxDim / h; h = maxDim; } }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+
+            document.getElementById("right-profile-avatar").src = dataUrl;
+            if (currentRole === "siswa" && currentStudent) {
+                const db = getDB();
+                db[currentStudent.nis].photo = dataUrl;
+                saveDB(db);
+                document.getElementById("cert-photo-img").src = dataUrl;
+                alert("Foto profil siswa berhasil diperbarui!");
+            } else if (currentRole === "guru") {
+                localStorage.setItem(TEACHER_PHOTO_KEY, dataUrl);
+                document.getElementById("login-guru-avatar").src = dataUrl;
+                alert("Foto profil guru berhasil diperbarui!");
+            }
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function calculateProgress(rec) {
+    const tpWeight = (rec.completedTPs.length / 17) * 40;
+    const pgWeight = rec.pgScore !== null ? 20 : 0;
+    const esaiWeight = Object.keys(rec.esaiAnswers || {}).length > 0 ? 20 : 0;
+    const praktekWeight = rec.praktekData !== null ? 20 : 0;
+    return Math.round(tpWeight + pgWeight + esaiWeight + praktekWeight);
+}
+
+function initStudentDashboard() {
+    const db = getDB();
+    const rec = db[currentStudent.nis];
+    const avatarUrl = rec.photo || getDefaultAvatar(currentStudent.nama);
+
+    document.getElementById("hero-student-name").textContent = `Halo, ${currentStudent.nama}!`;
+    document.getElementById("right-profile-name").textContent = currentStudent.nama;
+    document.getElementById("right-profile-role").textContent = `Student • NIS ${currentStudent.nis}`;
+    document.getElementById("right-profile-avatar").src = avatarUrl;
+
+    renderCoursesGrid();
+    renderPGQuestions();
+    renderEsaiQuestions();
+    updateStudentMetrics();
+}
+
+function updateStudentMetrics() {
+    const db = getDB();
+    const rec = db[currentStudent.nis];
+    const tpDone = rec.completedTPs.length;
+    const tpPct = Math.round((tpDone / 17) * 100);
+
+    let taskDone = 0;
+    if (rec.pgScore !== null) taskDone++;
+    if (Object.keys(rec.esaiAnswers || {}).length > 0) taskDone++;
+    if (rec.praktekData !== null) taskDone++;
+    const taskPct = Math.round((taskDone / 3) * 100);
+
+    const totalPct = calculateProgress(rec);
+
+    document.getElementById("metric-tp-count").textContent = String(tpDone).padStart(2, "0");
+    document.getElementById("metric-tp-sub").textContent = `dari 17 TP selesai`;
+    document.getElementById("ring-tp").style.setProperty("--pct", `${tpPct}%`);
+    document.getElementById("ring-tp-text").textContent = `${tpPct}%`;
+
+    document.getElementById("metric-task-count").textContent = String(taskDone).padStart(2, "0");
+    document.getElementById("metric-task-sub").textContent = `dari 3 asesmen selesai`;
+    document.getElementById("ring-task").style.setProperty("--pct", `${taskPct}%`);
+    document.getElementById("ring-task-text").textContent = `${taskPct}%`;
+
+    document.getElementById("metric-total-num").textContent = `${totalPct}%`;
+    document.getElementById("ring-total").style.setProperty("--pct", `${totalPct}%`);
+    document.getElementById("ring-total-text").textContent = `${totalPct}%`;
+
+    if (rec.pgScore !== null) {
+        document.getElementById("pg-score-pill").textContent = `Nilai PG: ${rec.pgScore}`;
+    }
+
+    // Certificate unlock logic
+    if (totalPct >= 75) {
+        document.getElementById("cert-locked-box").classList.add("hidden");
+        document.getElementById("cert-unlocked-box").classList.remove("hidden");
+        document.getElementById("cert-name-text").textContent = currentStudent.nama;
+        document.getElementById("cert-nis-text").textContent = `NIS: ${currentStudent.nis} • Kelas: ${currentStudent.kelas}`;
+        document.getElementById("cert-photo-img").src = rec.photo || getDefaultAvatar(currentStudent.nama);
+        const avg = Math.round(((rec.pgScore || 80) + (rec.esaiScore || 80) + (rec.praktekScore || 85)) / 3);
+        document.getElementById("cert-predikat").textContent = `KOMPETEN (NILAI: ${avg})`;
+    } else {
+        document.getElementById("cert-locked-box").classList.remove("hidden");
+        document.getElementById("cert-unlocked-box").classList.add("hidden");
+    }
+}
+
+function switchPage(pageName) {
+    document.querySelectorAll(".page-view").forEach(p => p.classList.add("hidden"));
+    document.querySelectorAll("#student-sidebar-nav .nav-item").forEach(n => n.classList.remove("active"));
+
+    document.getElementById(`page-${pageName}`).classList.remove("hidden");
+    const menuBtn = document.getElementById(`menu-${pageName}`);
+    if (menuBtn) menuBtn.classList.add("active");
+
+    if (pageName === "modul") {
+        document.getElementById("modul-tp-detail").classList.add("hidden");
+        document.getElementById("modul-elemen-selector").classList.remove("hidden");
+    }
+}
+
+function renderCoursesGrid() {
+    const db = getDB();
+    const completed = db[currentStudent.nis].completedTPs;
+    const icons = ["fa-car-side", "fa-bolt", "fa-spray-can-sparkles", "fa-couch"];
+
+    const buildHtml = () => MODUL_ELEMEN.map((el, i) => {
+        const done = el.tps.filter(tp => completed.includes(tp.kode)).length;
+        const pct = Math.round((done / el.tps.length) * 100);
+        return `
+            <div class="course-card" onclick="openCourseElemen('${el.id}')">
+                <div class="course-banner-illus">
+                    <span class="badge-soft-blue">${el.kode}</span>
+                    <i class="fa-solid ${icons[i]}"></i>
+                </div>
+                <h4>${el.judul}</h4>
+                <p>${el.cp.substring(0, 95)}...</p>
+                <div class="course-progress-bar">
+                    <div class="course-progress-fill" style="width:${pct}%"></div>
+                </div>
+                <div class="course-foot">
+                    <span>Selesai ${pct}%</span>
+                    <span>${done}/${el.tps.length} TP</span>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("dashboard-courses-grid").innerHTML = buildHtml();
+    document.getElementById("modul-elemen-selector").innerHTML = buildHtml();
+}
+
+function openCourseElemen(elemenId) {
+    switchPage("modul");
+    const el = MODUL_ELEMEN.find(e => e.id === elemenId);
+    const db = getDB();
+    const completed = db[currentStudent.nis].completedTPs;
+
+    const tpsHtml = el.tps.map(tp => {
+        const isDone = completed.includes(tp.kode);
+        const items = tp.ringkasan.map(r => `<li>${r}</li>`).join("");
+        return `
+            <div class="tp-item-box">
+                <h4>${tp.kode} — ${tp.judul}</h4>
+                <ul>${items}</ul>
+                <div class="tp-btn-row">
+                    <a href="${tp.videoUrl}" target="_blank" class="btn-yt">
+                        <i class="fa-brands fa-youtube"></i> Video Tutorial ${tp.kode}
+                    </a>
+                    <button type="button" class="btn-check-tp ${isDone ? 'done' : ''}" onclick="toggleTP('${tp.kode}', '${el.id}')">
+                        <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-check'}"></i>
+                        ${isDone ? 'Materi Selesai Dipelajari' : 'Tandai Selesai'}
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    const detailEl = document.getElementById("modul-tp-detail");
+    detailEl.innerHTML = `
+        <button type="button" class="btn-soft-blue mb-3" onclick="backToElemenList()">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke 4 Elemen
+        </button>
+        <div class="k3-box">
+            <strong>${el.kode}: ${el.judul} — Capaian Pembelajaran (CP)</strong>
+            <p>${el.cp}</p>
+        </div>
+        ${tpsHtml}
+    `;
+    document.getElementById("modul-elemen-selector").classList.add("hidden");
+    detailEl.classList.remove("hidden");
+}
+
+function backToElemenList() {
+    document.getElementById("modul-tp-detail").classList.add("hidden");
+    document.getElementById("modul-elemen-selector").classList.remove("hidden");
+    renderCoursesGrid();
+}
+
+function toggleTP(tpKode, elemenId) {
+    const db = getDB();
+    const rec = db[currentStudent.nis];
+    if (rec.completedTPs.includes(tpKode)) {
+        rec.completedTPs = rec.completedTPs.filter(x => x !== tpKode);
+    } else {
+        rec.completedTPs.push(tpKode);
+    }
+    saveDB(db);
+    updateStudentMetrics();
+    renderCoursesGrid();
+    openCourseElemen(elemenId);
+}
+
+function renderPGQuestions() {
+    const db = getDB();
+    const saved = db[currentStudent.nis].pgAnswers || {};
+    document.getElementById("pg-questions-list").innerHTML = SOAL_PG.map((item, idx) => {
+        const opts = item.options.map((opt, oIdx) => `
+            <label class="opt-row">
+                <input type="radio" name="pg_${idx}" value="${oIdx}" ${saved[idx] === oIdx ? 'checked' : ''} required>
+                <span>${opt}</span>
+            </label>
+        `).join("");
+        return `<div class="q-box"><p>${item.q}</p>${opts}</div>`;
+    }).join("");
+}
+
+function submitPG(e) {
+    e.preventDefault();
+    let correct = 0;
+    const answers = {};
+    SOAL_PG.forEach((item, idx) => {
+        const sel = document.querySelector(`input[name="pg_${idx}"]:checked`);
+        if (sel) {
+            const val = parseInt(sel.value);
+            answers[idx] = val;
+            if (val === item.answer) correct++;
+        }
+    });
+    const score = Math.round((correct / SOAL_PG.length) * 100);
+    const db = getDB();
+    db[currentStudent.nis].pgScore = score;
+    db[currentStudent.nis].pgAnswers = answers;
+    saveDB(db);
+    updateStudentMetrics();
+    alert(`Evaluasi Selesai! Nilai Anda: ${score} (Benar ${correct} dari ${SOAL_PG.length} soal)`);
+}
+
+function renderEsaiQuestions() {
+    const db = getDB();
+    const saved = db[currentStudent.nis].esaiAnswers || {};
+    document.getElementById("esai-questions-list").innerHTML = SOAL_ESAI.map((q, idx) => `
+        <div class="q-box">
+            <p>${q}</p>
+            <textarea id="esai_input_${idx}" rows="3" placeholder="Tuliskan jawaban analisis Anda..." required>${saved[idx] || ""}</textarea>
+        </div>
+    `).join("");
+}
+
+function submitEsai(e) {
+    e.preventDefault();
+    const ans = {};
+    SOAL_ESAI.forEach((_, idx) => {
+        ans[idx] = document.getElementById(`esai_input_${idx}`).value;
+    });
+    const db = getDB();
+    db[currentStudent.nis].esaiAnswers = ans;
+    saveDB(db);
+    updateStudentMetrics();
+    alert("Jawaban soal tertulis berhasil dikirim ke Portal Guru!");
+}
+
+function previewPraktekImage(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = evt => {
+        const img = document.getElementById("praktek-preview");
+        img.src = evt.target.result;
+        img.classList.remove("hidden");
+    };
+    reader.readAsDataURL(file);
+}
+
+function submitPraktek(e) {
+    e.preventDefault();
+    const elemen = document.getElementById("praktek-elemen").value;
+    const laporan = document.getElementById("praktek-laporan").value;
+    const db = getDB();
+    db[currentStudent.nis].praktekData = {
+        elemen,
+        laporan,
+        tanggal: new Date().toLocaleDateString("id-ID")
+    };
+    saveDB(db);
+    updateStudentMetrics();
+    alert("Laporan praktik & checklist K3LH berhasil dikirim ke Portal Guru!");
+}
+
+function handleSearchFilter() {
+    const q = document.getElementById("global-search").value.toLowerCase();
+    document.querySelectorAll(".course-card").forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(q) ? "flex" : "none";
+    });
+}
+
+// ================= MINI CALENDAR =================
+function renderCalendar() {
+    const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const year = calDate.getFullYear();
+    const month = calDate.getMonth();
+    document.getElementById("cal-month-year").textContent = `${monthNames[month]} ${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const grid = document.getElementById("cal-days-grid");
+    grid.innerHTML = "";
+
+    for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += `<span></span>`;
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+        const isToday = (d === 2 && month === 11 && year === 2026);
+        grid.innerHTML += `<span class="${isToday ? 'today' : ''}">${d}</span>`;
+    }
+}
+
+function changeMonth(delta) {
+    calDate.setMonth(calDate.getMonth() + delta);
+    renderCalendar();
+}
+
+// ================= TEACHER PORTAL =================
+function switchTeacherSub(sub) {
+    document.querySelectorAll("#teacher-sidebar-nav .nav-item").forEach(n => n.classList.remove("active"));
+    document.getElementById(`menu-guru-${sub}`).classList.add("active");
+    document.getElementById("teacher-sub-monitor").classList.toggle("hidden", sub !== "monitor");
+    document.getElementById("teacher-sub-kurikulum").classList.toggle("hidden", sub !== "kurikulum");
+}
+
+function renderTeacherDashboard() {
+    const db = getDB();
+    const tbody = document.getElementById("teacher-tbody");
+    tbody.innerHTML = "";
+
+    let totalProg = 0;
+    let certCount = 0;
+
+    ACTIVE_STUDENTS.forEach(s => {
+        const rec = db[s.nis];
+        const prog = calculateProgress(rec);
+        totalProg += prog;
+        if (prog >= 75) certCount++;
+
+        const avatar = rec.photo || getDefaultAvatar(s.nama);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${s.no}</td>
+            <td>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <img src="${avatar}" class="avatar-sm">
+                    <div><strong>${s.nama}</strong><br><small class="muted">NIS: ${s.nis}</small></div>
+                </div>
+            </td>
+            <td><span class="badge-soft-blue">${prog}%</span></td>
+            <td>${rec.pgScore !== null ? rec.pgScore : "-"}</td>
+            <td>${rec.esaiScore !== null ? rec.esaiScore : (Object.keys(rec.esaiAnswers).length > 0 ? "Perlu Nilai" : "-")}</td>
+            <td>${rec.praktekScore !== null ? rec.praktekScore : (rec.praktekData ? "Perlu Nilai" : "-")}</td>
+            <td>
+                <button type="button" class="btn-soft-blue" onclick="openGradingModal('${s.nis}')">Periksa & Nilai</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    const avg = Math.round(totalProg / ACTIVE_STUDENTS.length);
+    document.getElementById("t-stat-total").textContent = ACTIVE_STUDENTS.length;
+    document.getElementById("t-stat-avg").textContent = `${avg}%`;
+    document.getElementById("t-ring-avg").style.setProperty("--pct", `${avg}%`);
+    document.getElementById("t-ring-avg-txt").textContent = `${avg}%`;
+    document.getElementById("t-stat-cert").textContent = certCount;
+}
+
+function openGradingModal(nis) {
+    gradingStudentNis = nis;
+    const db = getDB();
+    const rec = db[nis];
+
+    document.getElementById("modal-avatar").src = rec.photo || getDefaultAvatar(rec.nama);
+    document.getElementById("modal-title").textContent = `${rec.nama} (${rec.nis})`;
+
+    const eKeys = Object.keys(rec.esaiAnswers || {});
+    document.getElementById("modal-esai-text").textContent = eKeys.length > 0
+        ? eKeys.map(k => `Soal ${parseInt(k)+1}: ${rec.esaiAnswers[k]}`).join("\n\n")
+        : "Siswa belum mengirimkan jawaban tertulis.";
+
+    document.getElementById("modal-praktek-text").textContent = rec.praktekData
+        ? `Elemen: ${rec.praktekData.elemen}\nTanggal: ${rec.praktekData.tanggal}\nLaporan Kerja:\n${rec.praktekData.laporan}`
+        : "Siswa belum mengirimkan laporan praktik bengkel.";
+
+    document.getElementById("input-nilai-esai").value = rec.esaiScore ?? "";
+    document.getElementById("input-nilai-praktek").value = rec.praktekScore ?? "";
+    document.getElementById("input-catatan-guru").value = rec.catatanGuru || "";
+
+    document.getElementById("grading-modal").classList.remove("hidden");
+}
+
+function closeGradingModal() {
+    document.getElementById("grading-modal").classList.add("hidden");
+}
+
+function saveTeacherGrade() {
+    if (!gradingStudentNis) return;
+    const db = getDB();
+    const rec = db[gradingStudentNis];
+    const nEsai = document.getElementById("input-nilai-esai").value;
+    const nPraktek = document.getElementById("input-nilai-praktek").value;
+
+    if (nEsai !== "") rec.esaiScore = parseInt(nEsai);
+    if (nPraktek !== "") rec.praktekScore = parseInt(nPraktek);
+    rec.catatanGuru = document.getElementById("input-catatan-guru").value;
+
+    saveDB(db);
+    closeGradingModal();
+    renderTeacherDashboard();
+    alert("Nilai siswa berhasil disimpan!");
+}
+
+function exportRekapCSV() {
+    const db = getDB();
+    let csv = "No,NIS,Nama Siswa,Kelas,Progres (%),Nilai PG,Nilai Tertulis,Nilai Praktik,Status Sertifikat\n";
+    ACTIVE_STUDENTS.forEach(s => {
+        const rec = db[s.nis];
+        const prog = calculateProgress(rec);
+        const st = prog >= 75 ? "LULUS SERTIFIKAT" : "BELUM TUNTAS";
+        csv += `${s.no},${s.nis},"${s.nama}",${s.kelas},${prog},${rec.pgScore ?? 0},${rec.esaiScore ?? 0},${rec.praktekScore ?? 0},${st}\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.setAttribute("download", "Rekap_Nilai_LMS_XII_TBKR_1.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+
+function populateStudentDropdown() {
+    const select = document.getElementById("select-siswa");
+    if (!select) return;
+    select.innerHTML = '<option value="">-- Pilih Nama & NIS Anda --</option>';
+    ACTIVE_STUDENTS.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.nis;
+        opt.textContent = `${s.no}. ${s.nama} (${s.nis})`;
+        select.appendChild(opt);
+    });
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", populateStudentDropdown);
+} else {
+    populateStudentDropdown();
+}
+
+</script>
+</body>
+</html>
